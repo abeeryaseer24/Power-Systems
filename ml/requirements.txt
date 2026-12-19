@@ -1,0 +1,11 @@
+# Python packages for the analysis in this folder (load-shedding predictor, GB demand forecast,
+# power-flow surrogate, dispatch studies). Versions are the ones the tests were run with.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+lightgbm==4.7.0
+# only the surrogate, GNN and dispatch scripts need PyTorch
+torch
+# tests
+pytest==9.2.0

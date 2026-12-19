@@ -9,3 +9,5 @@ scripts/osm/.cache/
 ml/.venv/
 ml/data/
 ml/runs/
+__pycache__/
+.pytest_cache/
