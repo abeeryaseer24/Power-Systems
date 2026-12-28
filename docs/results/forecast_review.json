@@ -1,0 +1,112 @@
+{
+ "scores": {
+  "neso": {
+   "MAE": 690.3,
+   "MAPE": 2.789
+  },
+  "point": {
+   "MAE": 870.3,
+   "MAPE": 3.52
+  },
+  "avg": {
+   "MAE": 649.8,
+   "MAPE": 2.638
+  },
+  "lag_d7": {
+   "MAE": 2063.0,
+   "MAPE": 8.2
+  }
+ },
+ "avg_vs_neso_MW": [
+  -40.7,
+  -56.9,
+  -23.5
+ ],
+ "coverage": {
+  "all": 0.788,
+  "season": {
+   "autumn": {
+    "coverage": 0.792,
+    "width": 2885,
+    "above": 0.129,
+    "n": 11622
+   },
+   "spring": {
+    "coverage": 0.8,
+    "width": 3013,
+    "above": 0.104,
+    "n": 11756
+   },
+   "summer": {
+    "coverage": 0.802,
+    "width": 2667,
+    "above": 0.075,
+    "n": 13248
+   },
+   "winter": {
+    "coverage": 0.745,
+    "width": 3009,
+    "above": 0.136,
+    "n": 8640
+   }
+  },
+  "time": {
+   "00-06": {
+    "coverage": 0.835,
+    "width": 2161,
+    "above": 0.092,
+    "n": 11316
+   },
+   "06-12": {
+    "coverage": 0.771,
+    "width": 3252,
+    "above": 0.101,
+    "n": 11316
+   },
+   "12-16": {
+    "coverage": 0.701,
+    "width": 3652,
+    "above": 0.135,
+    "n": 7544
+   },
+   "16-20": {
+    "coverage": 0.778,
+    "width": 2962,
+    "above": 0.144,
+    "n": 7544
+   },
+   "20-24": {
+    "coverage": 0.841,
+    "width": 2534,
+    "above": 0.081,
+    "n": 7543
+   }
+  },
+  "demand": {
+   "lowest 10 %": {
+    "coverage": 0.722,
+    "width": 2753,
+    "above": 0.013,
+    "n": 4528
+   },
+   "middle": {
+    "coverage": 0.802,
+    "width": 2874,
+    "above": 0.107,
+    "n": 36213
+   },
+   "top 10 %": {
+    "coverage": 0.75,
+    "width": 3017,
+    "above": 0.199,
+    "n": 4072
+   },
+   "top 1 %": {
+    "coverage": 0.687,
+    "width": 3227,
+    "above": 0.311,
+    "n": 453
+   }
+  }
+ }
+}

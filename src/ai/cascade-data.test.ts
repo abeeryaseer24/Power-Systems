@@ -10,23 +10,32 @@ import { RegionSim, type RegionData } from '../grid/region';
 import { mulberry32 } from '../grid/profiles';
 import { snapshot } from './cascade';
 
-const OUT = 'ml/data/cascade';
+const OUT = process.env.OUT ?? 'ml/data/cascade';
+const GRIDS = process.env.GRIDS ?? 'public/data/regions'; // or ml/data/matpower for the IEEE cases
 
 it.skipIf(!process.env.DATA)('generate cascade graphs', () => {
   fs.mkdirSync(OUT, { recursive: true });
   const ids = (process.env.REGIONS ?? '').split(',').filter(Boolean);
   const N = Number(process.env.N ?? 200), seed = Number(process.env.SEED ?? 1);
   for (const id of ids) {
-    const data: RegionData = JSON.parse(fs.readFileSync(`public/data/regions/${id}.json`, 'utf8'));
+    const data: RegionData = JSON.parse(fs.readFileSync(`${GRIDS}/${id}.json`, 'utf8'));
     const rand = mulberry32(seed * 1000 + id.length * 17);
     const file = `${OUT}/${id}-${seed}.jsonl`;
     fs.writeFileSync(file, '');
     const t0 = Date.now();
+    let rejected = 0;
     for (let k = 0; k < N; k++) {
-      const s = new RegionSim(structuredClone(data), { loadScale: 0.75 + rand() * 0.45 });
-      s.uflsWorks = 0.3 + rand() * 0.7;
-      s.responseShare = 0.1 + rand() * 0.35;
-      s.advance(4);
+      const loadScale = 0.75 + rand() * 0.45, uflsWorks = 0.3 + rand() * 0.7, responseShare = 0.1 + rand() * 0.35;
+      const settle = () => {
+        const q = new RegionSim(structuredClone(data), { loadScale });
+        q.uflsWorks = uflsWorks; q.responseShare = responseShare; q.advance(4);
+        return q;
+      };
+      const s = settle();
+      if (process.env.TWIN) { // keep only cases whose twin with no contingency stays up for the same 90 s
+        const steady = s.served > 0.95 * s.demand && (() => { const q = settle(), d = q.demand; q.advance(90); return q.served > 0.95 * d; })();
+        if (!steady) { rejected++; if (rejected > 40 * N) throw new Error(`${id} does not hold steady`); k--; continue; }
+      }
       const before = snapshot(s);
       const d0 = Math.max(1, s.demand), live0 = s.buses.map((b) => (b.live ? b.served : 0));
       // contingency: 1-4 of the most loaded lines (biased), sometimes a large plant, sometimes the external tie
@@ -58,6 +67,7 @@ it.skipIf(!process.env.DATA)('generate cascade graphs', () => {
         region: id, freq: data.freq, x: before.x, edges: before.edges, ea: before.ea, edgeTrip, busTrip, extTrip: extTrip ? 1 : 0,
         lost: +lost.toFixed(4), busLost: busLost.map((v) => +v.toFixed(3)), events: s.events.length,
       }) + '\n');
+      if (process.env.TWIN && k === N - 1) fs.appendFileSync(`${OUT}/twin.log`, `${id} seed ${seed}: ${N} kept, ${rejected} rejected\n`);
       if (k % 25 === 0) console.log(`${id} ${k}/${N}  lost ${(lost * 100).toFixed(1)} %  ${((Date.now() - t0) / (k + 1) / 1000).toFixed(2)} s/sample`);
     }
   }

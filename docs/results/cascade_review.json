@@ -1,0 +1,396 @@
+{
+ "all_samples": 9929,
+ "dropped": {
+  "dhaka-metro": 39,
+  "istanbul": 978,
+  "karachi": 291,
+  "newyork": 96,
+  "saopaulo": 56
+ },
+ "variants": {},
+ "ieee": {
+  "samples": 400,
+  "major_share": 0.295,
+  "gnn": {
+   "MAE_pct": 20.033,
+   "AUC_major": 0.74,
+   "spearman": 0.496,
+   "AUC_bus": 0.676,
+   "MAE_pct_sd": 0.503,
+   "AUC_major_sd": 0.046,
+   "spearman_sd": 0.119,
+   "AUC_bus_sd": 0.045
+  },
+  "gbm": {
+   "MAE_pct": 24.86,
+   "AUC_major": 0.643,
+   "spearman": 0.374
+  },
+  "mean": {
+   "MAE_pct": 29.46,
+   "AUC_major": 0.498,
+   "spearman": 0.014
+  },
+  "bus_gbm": 0.733,
+  "bus_hops": 0.555,
+  "gnn_trained_on_it": {
+   "MAE_pct": 10.143,
+   "AUC_major": 0.875,
+   "spearman": 0.746,
+   "AUC_bus": 0.957,
+   "MAE_pct_sd": 0.271,
+   "AUC_major_sd": 0.011,
+   "spearman_sd": 0.015,
+   "AUC_bus_sd": 0.0
+  }
+ },
+ "study": {
+  "n": 8469,
+  "major_share": 0.3608454362970835,
+  "per_grid": {
+   "adelaide": 400,
+   "caracas": 400,
+   "colombo": 400,
+   "delhi": 546,
+   "dhaka": 400,
+   "dhaka-metro": 361,
+   "houston": 1165,
+   "istanbul": 302,
+   "karachi": 109,
+   "london": 430,
+   "madrid": 1190,
+   "moscow": 918,
+   "newyork": 304,
+   "rome": 400,
+   "saopaulo": 344,
+   "sapporo": 400,
+   "tashkent": 400
+  },
+  "folds": [
+   {
+    "held_out": "london+delhi+saopaulo",
+    "samples": 1320,
+    "major_share": 0.325,
+    "mean": {
+     "MAE_pct": 28.63,
+     "AUC_major": 0.678,
+     "spearman": 0.233
+    },
+    "gbm": {
+     "MAE_pct": 20.63,
+     "AUC_major": 0.853,
+     "spearman": 0.57
+    },
+    "gnn": {
+     "MAE_pct": 15.957,
+     "AUC_major": 0.841,
+     "spearman": 0.636,
+     "AUC_bus": 0.868,
+     "MAE_pct_sd": 1.398,
+     "AUC_major_sd": 0.011,
+     "spearman_sd": 0.017,
+     "AUC_bus_sd": 0.029
+    },
+    "bus_hops": 0.783,
+    "bus_gbm": 0.95,
+    "bus_hybrid": 0.9471199536036243
+   },
+   {
+    "held_out": "moscow+karachi+adelaide",
+    "samples": 1427,
+    "major_share": 0.2999299229152067,
+    "mean": {
+     "MAE_pct": 26.86,
+     "AUC_major": 0.203,
+     "spearman": -0.432
+    },
+    "gbm": {
+     "MAE_pct": 16.36,
+     "AUC_major": 0.815,
+     "spearman": 0.584
+    },
+    "gnn": {
+     "MAE_pct": 13.117,
+     "AUC_major": 0.745,
+     "spearman": 0.543,
+     "AUC_bus": 0.911,
+     "MAE_pct_sd": 0.257,
+     "AUC_major_sd": 0.079,
+     "spearman_sd": 0.101,
+     "AUC_bus_sd": 0.026
+    },
+    "bus_hops": 0.88,
+    "bus_gbm": 0.926,
+    "bus_hybrid": 0.9251691082397252
+   },
+   {
+    "held_out": "newyork+istanbul+colombo",
+    "samples": 1006,
+    "major_share": 0.43240556660039764,
+    "mean": {
+     "MAE_pct": 26.54,
+     "AUC_major": 0.639,
+     "spearman": 0.238
+    },
+    "gbm": {
+     "MAE_pct": 24.15,
+     "AUC_major": 0.746,
+     "spearman": 0.45
+    },
+    "gnn": {
+     "MAE_pct": 22.78,
+     "AUC_major": 0.736,
+     "spearman": 0.451,
+     "AUC_bus": 0.621,
+     "MAE_pct_sd": 0.904,
+     "AUC_major_sd": 0.034,
+     "spearman_sd": 0.04,
+     "AUC_bus_sd": 0.013
+    },
+    "bus_hops": 0.554,
+    "bus_gbm": 0.763,
+    "bus_hybrid": 0.7372072501802011
+   },
+   {
+    "held_out": "houston+madrid",
+    "samples": 2355,
+    "major_share": 0.33715498938428873,
+    "mean": {
+     "MAE_pct": 32.39,
+     "AUC_major": 0.252,
+     "spearman": -0.561
+    },
+    "gbm": {
+     "MAE_pct": 22.27,
+     "AUC_major": 0.94,
+     "spearman": 0.786
+    },
+    "gnn": {
+     "MAE_pct": 22.143,
+     "AUC_major": 0.895,
+     "spearman": 0.707,
+     "AUC_bus": 0.864,
+     "MAE_pct_sd": 1.477,
+     "AUC_major_sd": 0.01,
+     "spearman_sd": 0.048,
+     "AUC_bus_sd": 0.013
+    },
+    "bus_hops": 0.63,
+    "bus_gbm": 0.88,
+    "bus_hybrid": 0.8757827348431283
+   },
+   {
+    "held_out": "rome+tashkent+caracas",
+    "samples": 1200,
+    "major_share": 0.455,
+    "mean": {
+     "MAE_pct": 38.48,
+     "AUC_major": 0.629,
+     "spearman": 0.203
+    },
+    "gbm": {
+     "MAE_pct": 32.31,
+     "AUC_major": 0.774,
+     "spearman": 0.505
+    },
+    "gnn": {
+     "MAE_pct": 30.507,
+     "AUC_major": 0.749,
+     "spearman": 0.499,
+     "AUC_bus": 0.76,
+     "MAE_pct_sd": 0.249,
+     "AUC_major_sd": 0.008,
+     "spearman_sd": 0.019,
+     "AUC_bus_sd": 0.01
+    },
+    "bus_hops": 0.485,
+    "bus_gbm": 0.804,
+    "bus_hybrid": 0.8105835060038494
+   },
+   {
+    "held_out": "dhaka+dhaka-metro+sapporo",
+    "samples": 1161,
+    "major_share": 0.3652024117140396,
+    "mean": {
+     "MAE_pct": 32.94,
+     "AUC_major": 0.845,
+     "spearman": 0.489
+    },
+    "gbm": {
+     "MAE_pct": 28.9,
+     "AUC_major": 0.659,
+     "spearman": 0.203
+    },
+    "gnn": {
+     "MAE_pct": 29.733,
+     "AUC_major": 0.727,
+     "spearman": 0.391,
+     "AUC_bus": 0.735,
+     "MAE_pct_sd": 1.871,
+     "AUC_major_sd": 0.041,
+     "spearman_sd": 0.057,
+     "AUC_bus_sd": 0.047
+    },
+    "bus_hops": 0.571,
+    "bus_gbm": 0.759,
+    "bus_hybrid": 0.7668363116932693
+   }
+  ],
+  "random": {
+   "held_out": "random",
+   "samples": 1694,
+   "major_share": 0.34887839433293977,
+   "mean": {
+    "MAE_pct": 30.18,
+    "AUC_major": 0.51,
+    "spearman": 0.01
+   },
+   "gbm": {
+    "MAE_pct": 11.98,
+    "AUC_major": 0.938,
+    "spearman": 0.801
+   },
+   "gnn": {
+    "MAE_pct": 8.093,
+    "AUC_major": 0.959,
+    "spearman": 0.889,
+    "AUC_bus": 0.982,
+    "MAE_pct_sd": 0.184,
+    "AUC_major_sd": 0.004,
+    "spearman_sd": 0.004,
+    "AUC_bus_sd": 0.001
+   },
+   "bus_hops": 0.7,
+   "bus_gbm": 0.969,
+   "bus_hybrid": 0.9828450683626031
+  },
+  "unseen": {
+   "mean": {
+    "MAE_pct": 31.11,
+    "AUC_major": 0.478,
+    "spearman": -0.007
+   },
+   "gbm": {
+    "MAE_pct": 23.57,
+    "AUC_major": 0.827,
+    "spearman": 0.584
+   },
+   "gnn": {
+    "MAE_pct": 21.96,
+    "AUC_major": 0.799,
+    "spearman": 0.578,
+    "AUC_bus": 0.842,
+    "MAE_pct_sd": 0.817,
+    "AUC_major_sd": 0.005,
+    "spearman_sd": 0.035,
+    "AUC_bus_sd": 0.016
+   },
+   "bus_hops": 0.7128660310404757,
+   "bus_gbm": 0.8986963544579194,
+   "bus_hybrid": 0.896838807403665
+  },
+  "per_grid_MAE": {
+   "adelaide": {
+    "gnn": 28.375002612954603,
+    "gbm": 26.9792278072262,
+    "mean": 30.8159827250781
+   },
+   "caracas": {
+    "gnn": 33.53866814513715,
+    "gbm": 33.5242135483357,
+    "mean": 39.11207966364012
+   },
+   "colombo": {
+    "gnn": 23.550025284626084,
+    "gbm": 24.372302902446524,
+    "mean": 21.280899959801687
+   },
+   "delhi": {
+    "gnn": 9.857502504941351,
+    "gbm": 10.285740533608202,
+    "mean": 23.033018524581685
+   },
+   "dhaka": {
+    "gnn": 9.510104542944443,
+    "gbm": 9.315435556996844,
+    "mean": 20.247566379310346
+   },
+   "dhaka-metro": {
+    "gnn": 29.088485263784097,
+    "gbm": 22.767608447060773,
+    "mean": 23.196896021056876
+   },
+   "houston": {
+    "gnn": 33.27627822537244,
+    "gbm": 33.07530158934655,
+    "mean": 37.0306513145795
+   },
+   "istanbul": {
+    "gnn": 19.89033747337303,
+    "gbm": 27.054255912418135,
+    "mean": 31.598620275034538
+   },
+   "karachi": {
+    "gnn": 23.11137831998374,
+    "gbm": 30.207703709016958,
+    "mean": 37.9930258683808
+   },
+   "london": {
+    "gnn": 10.387995661370141,
+    "gbm": 21.437395172862736,
+    "mean": 21.073657132075716
+   },
+   "madrid": {
+    "gnn": 10.92603853966453,
+    "gbm": 11.68908969724287,
+    "mean": 27.841874131006666
+   },
+   "moscow": {
+    "gnn": 3.984207671497049,
+    "gbm": 10.094093828749134,
+    "mean": 23.818552940062705
+   },
+   "newyork": {
+    "gnn": 21.051498768394723,
+    "gbm": 20.96771700148732,
+    "mean": 28.43817159389832
+   },
+   "rome": {
+    "gnn": 11.996967722955,
+    "gbm": 25.916617836373923,
+    "mean": 19.90023780437474
+   },
+   "saopaulo": {
+    "gnn": 31.926518865790282,
+    "gbm": 36.05838006709426,
+    "mean": 46.962674105501826
+   },
+   "sapporo": {
+    "gnn": 49.79504725210887,
+    "gbm": 54.01724660678533,
+    "mean": 54.41820967432951
+   },
+   "tashkent": {
+    "gnn": 45.36224181075349,
+    "gbm": 37.486826228065695,
+    "mean": 56.41881563144862
+   }
+  },
+  "grid_mean": {
+   "gnn": 23.272252862685356,
+   "gbm": 25.602891555595125,
+   "mean": 31.95181963200952,
+   "gnn_vs_gbm": [
+    -2.3306386929097727,
+    -4.895138784413102,
+    0.12816440566281093
+   ],
+   "gnn_vs_mean": [
+    -8.67956676932416,
+    -11.820841695198679,
+    -5.425996398276708
+   ],
+   "gnn_better_on": 10
+  }
+ }
+}

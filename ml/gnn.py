@@ -54,9 +54,32 @@ UNSEEN = [['london', 'delhi', 'saopaulo'], ['moscow', 'karachi', 'adelaide'], ['
           ['houston', 'madrid'], ['rome', 'tashkent', 'caracas'], ['dhaka', 'dhaka-metro', 'sapporo']]
 
 
-def load():
-    rows = []
-    for f in sorted(DATA.glob('*.jsonl')):
+def no_fault():
+    """Per grid, [load, share lost after 94 s] with no contingency at all (src/ai/cascade-control.test.ts)."""
+    out = {}
+    for f in sorted((HERE / 'data').glob('*control*.jsonl')):
+        for line in open(f, encoding='utf8'):
+            r = json.loads(line)
+            out.setdefault(r['id'], []).extend([a[1], a[2], a[3]] for a in r['out'])
+    return {k: np.array(sorted(v), float) for k, v in out.items() if v}
+
+
+def usable(r, ctl):
+    """False when the outcome says nothing about the contingency: the grid was already blacked out in the snapshot, or
+    it fails by itself at this load level (either neighbouring load step of the no-fault run loses more than 5 %)."""
+    x = np.array(r['x'])
+    if x[:, 4].max() < 0.2:
+        return False
+    c = ctl.get(r['region'])
+    if c is None:
+        return True
+    near = np.argsort(np.abs(c[:, 0] - x[:, 1].sum() * 100))[:2]
+    return bool((c[near, 2] <= 0.05).all())
+
+
+def load(folder=None, keep_all=False):
+    rows, ctl, dropped = [], no_fault(), {}
+    for f in sorted((folder or DATA).glob('*.jsonl')):
         for line in open(f, encoding='utf8'):
             try:
                 r = json.loads(line)
@@ -64,7 +87,12 @@ def load():
                 continue
             if len(r['edges']) == 0:
                 continue
+            if not keep_all and not usable(r, ctl):
+                dropped[r['region']] = dropped.get(r['region'], 0) + 1
+                continue
             rows.append(r)
+    if dropped:
+        print('dropped (blacked out or failing without any contingency):', dropped, flush=True)
     return rows
 
 
