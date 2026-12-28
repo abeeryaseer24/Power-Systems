@@ -1,6 +1,10 @@
 # Imitated Dispatch, Learned Storage Values and Rolling Optimisation Under Forecast Error
 
-*Talha Yaseer Abeer. Working draft, not yet submitted. Every number is produced by the scripts in Section VII.*
+**Talha Yaseer Abeer**
+
+Department of Electrical and Electronic Engineering (EEE), Islamic University of Technology (IUT)
+
+*Working draft, not yet submitted. Every number is produced by the scripts in Section VII.*
 
 ---
 

@@ -3,7 +3,7 @@
 Technical Report
 
 Talha Yaseer Abeer
-Department of Electrical and Electronic Engineering
+Department of Electrical and Electronic Engineering (EEE), Islamic University of Technology (IUT)
 November 2026
 
 Software: https://power-systems-dusky.vercel.app

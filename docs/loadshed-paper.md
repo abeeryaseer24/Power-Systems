@@ -1,6 +1,10 @@
 # Will There Be Load Shedding Tonight? What a Learned Forecast Adds to Persistence and to the Operator's Plan in Bangladesh
 
-*Talha Yaseer Abeer. Working draft, not yet submitted. Every number is produced by the scripts in Section IX.*
+**Talha Yaseer Abeer**
+
+Department of Electrical and Electronic Engineering (EEE), Islamic University of Technology (IUT)
+
+*Working draft, not yet submitted. Every number is produced by the scripts in Section IX.*
 
 ---
 
