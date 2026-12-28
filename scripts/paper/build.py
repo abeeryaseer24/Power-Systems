@@ -20,7 +20,7 @@ $wide=$d.PageSetup.PageWidth-2*$m
 foreach($s in @($d.InlineShapes | ? { $_.Type -in 3,4 })){ if($s.LinkFormat){ $s.LinkFormat.SavePictureWithDocument=$true; $s.LinkFormat.BreakLink() }; $r=$s.Height/$s.Width; $s.Width=$wide; $s.Height=$wide*$r }
 foreach($t in @($d.Tables)){ $t.PreferredWidthType=2; $t.PreferredWidth=100; $t.Rows.AllowBreakAcrossPages=0; $t.Rows.Item(1).HeadingFormat=-1 }
 $d.Sections.Item(1).Footers.Item(1).PageNumbers.Add(1) | Out-Null
-$d.ActiveWindow.View.Type=3; $d.SaveAs2('%s',16); $d.Close($false) } finally { $w.Quit() }
+$d.ActiveWindow.View.Type=3; $d.SaveAs2('%s',16); $d.Close($false) } finally { foreach($x in @($w.Documents)){ $x.Close($false) }; $w.Quit() }
 '''
 
 
