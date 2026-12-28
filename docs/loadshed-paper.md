@@ -4,6 +4,8 @@
 
 Department of Electrical and Electronic Engineering (EEE), Islamic University of Technology (IUT)
 
+talha.iut.eee@gmail.com
+
 *Working draft, not yet submitted. Every number is produced by the scripts in Section IX.*
 
 ---
