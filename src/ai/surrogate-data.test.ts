@@ -14,21 +14,9 @@ import { RegionSim, type RegionData } from '../grid/region';
 import { fdlf, branchFlows, type ACBranch } from '../grid/acflow';
 import { mulberry32 } from '../grid/profiles';
 import { surrogateBase, isSync } from './surrogate';
+import { nonBridges } from './nonbridges';
 
 const OUT = 'ml/data/surrogate';
-
-/** Indices of branches whose removal keeps the island connected (not bridges). */
-export function nonBridges(n: number, br: { from: number; to: number }[]) {
-  const ok: number[] = [];
-  for (let k = 0; k < br.length; k++) {
-    const adj: number[][] = Array.from({ length: n }, () => []);
-    br.forEach((b, j) => { if (j !== k) { adj[b.from].push(b.to); adj[b.to].push(b.from); } });
-    const seen = new Uint8Array(n); const st = [0]; seen[0] = 1; let c = 1;
-    while (st.length) { const u = st.pop()!; for (const v of adj[u]) if (!seen[v]) { seen[v] = 1; c++; st.push(v); } }
-    if (c === n) ok.push(k);
-  }
-  return ok;
-}
 
 it.skipIf(!process.env.DATA)('generate power-flow surrogate samples', () => {
   fs.mkdirSync(OUT, { recursive: true });

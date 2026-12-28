@@ -313,11 +313,11 @@ export function fdlf(buses: ACBus[], branches: ACBranch[], opt: FdlfOptions = {}
 
 // ------------------------------------------------------------ Newton–Raphson (reference)
 
-export function newtonRaphson(buses: ACBus[], branches: ACBranch[], tol = 1e-9, maxIter = 20): ACResult {
+export function newtonRaphson(buses: ACBus[], branches: ACBranch[], tol = 1e-9, maxIter = 20, start: { V0?: ArrayLike<number>; theta0?: ArrayLike<number> } = {}): ACResult {
   const n = buses.length;
   const Y = buildY(n, branches, buses.map((b) => b.Bsh));
-  const V = Float64Array.from(buses.map((b) => (b.type === 'pq' ? 1 : b.Vset)));
-  const th = new Float64Array(n);
+  const V = Float64Array.from(buses.map((b, i) => (b.type === 'pq' ? start.V0?.[i] ?? 1 : b.Vset)));
+  const th = start.theta0 ? Float64Array.from(start.theta0) : new Float64Array(n);
   const pv = buses.map((_, i) => i).filter((i) => buses[i].type !== 'slack');
   const pq = buses.map((_, i) => i).filter((i) => buses[i].type === 'pq');
   const Pc = new Float64Array(n);
