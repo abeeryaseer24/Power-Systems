@@ -1,0 +1,722 @@
+{
+ "published_min_after_start": 2.183333333333333,
+ "skipped_days": [
+  "2024-11-01",
+  "2024-11-19"
+ ],
+ "train": {
+  "days": 363,
+  "from": "2024-11-02",
+  "to": "2025-10-31",
+  "L": {
+   "mean": 1331.8,
+   "min": -159.9,
+   "max": 3308.5
+  },
+  "R": {
+   "mean": 1062.6,
+   "min": 7.8,
+   "max": 2827.6
+  },
+  "price": {
+   "mean": 82.9,
+   "min": -443.3,
+   "max": 14648.8
+  },
+  "net_demand_mean": 269.2,
+  "price_above_300_pct": 1.03,
+  "price_below_0_pct": 22.3,
+  "eL": {
+   "lead_1": {
+    "std": 57.0,
+    "MAE": 39.3,
+    "bias": 2.2
+   },
+   "lead_4": {
+    "std": 92.3,
+    "MAE": 61.4,
+    "bias": -14.0
+   },
+   "lead_8": {
+    "std": 105.3,
+    "MAE": 73.6,
+    "bias": -20.5
+   }
+  },
+  "eR": {
+   "lead_1": {
+    "std": 74.4,
+    "MAE": 55.3,
+    "bias": 3.5
+   },
+   "lead_4": {
+    "std": 145.6,
+    "MAE": 108.3,
+    "bias": -1.5
+   },
+   "lead_8": {
+    "std": 170.1,
+    "MAE": 126.3,
+    "bias": -2.0
+   }
+  },
+  "eP": {
+   "lead_1": {
+    "std": 233.9,
+    "MAE": 26.8,
+    "bias": 1.9
+   },
+   "lead_4": {
+    "std": 280.7,
+    "MAE": 36.9,
+    "bias": 5.8
+   },
+   "lead_8": {
+    "std": 407.5,
+    "MAE": 48.1,
+    "bias": 13.4
+   }
+  },
+  "eR_persistence": 0.86,
+  "eL_persistence": 0.82
+ },
+ "test": {
+  "days": 365,
+  "from": "2025-11-01",
+  "to": "2026-10-31",
+  "L": {
+   "mean": 1297.7,
+   "min": -283.7,
+   "max": 3112.0
+  },
+  "R": {
+   "mean": 1054.9,
+   "min": 4.0,
+   "max": 2666.6
+  },
+  "price": {
+   "mean": 48.0,
+   "min": -249.5,
+   "max": 5756.6
+  },
+  "net_demand_mean": 242.8,
+  "price_above_300_pct": 0.19,
+  "price_below_0_pct": 25.2,
+  "eL": {
+   "lead_1": {
+    "std": 53.6,
+    "MAE": 37.1,
+    "bias": 1.5
+   },
+   "lead_4": {
+    "std": 92.7,
+    "MAE": 60.6,
+    "bias": -0.3
+   },
+   "lead_8": {
+    "std": 116.0,
+    "MAE": 78.1,
+    "bias": -0.4
+   }
+  },
+  "eR": {
+   "lead_1": {
+    "std": 78.0,
+    "MAE": 57.3,
+    "bias": 5.1
+   },
+   "lead_4": {
+    "std": 154.1,
+    "MAE": 112.4,
+    "bias": -0.1
+   },
+   "lead_8": {
+    "std": 180.5,
+    "MAE": 130.9,
+    "bias": 0.8
+   }
+  },
+  "eP": {
+   "lead_1": {
+    "std": 41.3,
+    "MAE": 11.3,
+    "bias": -1.7
+   },
+   "lead_4": {
+    "std": 64.3,
+    "MAE": 16.0,
+    "bias": -0.1
+   },
+   "lead_8": {
+    "std": 58.9,
+    "MAE": 20.8,
+    "bias": -0.8
+   }
+  },
+  "eR_persistence": 0.87,
+  "eL_persistence": 0.83
+ },
+ "synthetic": {
+  "days": 100,
+  "from": "",
+  "to": "",
+  "L": {
+   "mean": 1101.7,
+   "min": -235.1,
+   "max": 2310.5
+  },
+  "R": {
+   "mean": 882.9,
+   "min": 0.0,
+   "max": 2911.6
+  },
+  "price": {
+   "mean": 71.3,
+   "min": -24.1,
+   "max": 178.0
+  },
+  "net_demand_mean": 218.8,
+  "price_above_300_pct": 0.0,
+  "price_below_0_pct": 2.3,
+  "eL": {
+   "lead_1": {
+    "std": 34.2,
+    "MAE": 27.3,
+    "bias": 0.1
+   },
+   "lead_4": {
+    "std": 69.1,
+    "MAE": 55.1,
+    "bias": 1.1
+   },
+   "lead_8": {
+    "std": 97.8,
+    "MAE": 77.7,
+    "bias": -0.5
+   }
+  },
+  "eR": {
+   "lead_1": {
+    "std": 91.2,
+    "MAE": 73.1,
+    "bias": -0.1
+   },
+   "lead_4": {
+    "std": 179.9,
+    "MAE": 143.5,
+    "bias": -2.9
+   },
+   "lead_8": {
+    "std": 250.8,
+    "MAE": 199.2,
+    "bias": 1.8
+   }
+  },
+  "eP": {
+   "lead_1": {
+    "std": 0.0,
+    "MAE": 0.0,
+    "bias": 0.0
+   },
+   "lead_4": {
+    "std": 0.0,
+    "MAE": 0.0,
+    "bias": 0.0
+   },
+   "lead_8": {
+    "std": 0.0,
+    "MAE": 0.0,
+    "bias": 0.0
+   }
+  },
+  "eR_persistence": 0.02,
+  "eL_persistence": -0.02
+ },
+ "real": {
+  "days": 365,
+  "calm_days": 355,
+  "rule": {
+   "cost_M": 1.541,
+   "over_floor_k": 601.4,
+   "over_floor_pct": 64.01,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 954,
+   "saving_vs_mpc_k": [
+    -425.5,
+    -471.15,
+    -381.02
+   ],
+   "better_days": 18,
+   "median_saving_k": -339.66,
+   "calm_saving_k": [
+    -416.74,
+    -462.39,
+    -371.12
+   ],
+   "calm_over_floor_k": 593.1
+  },
+  "mpc": {
+   "cost_M": 1.1155,
+   "over_floor_k": 175.9,
+   "over_floor_pct": 18.73,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 792,
+   "saving_vs_mpc_k": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "better_days": 0,
+   "median_saving_k": 0.0,
+   "calm_saving_k": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "calm_over_floor_k": 176.3
+  },
+  "mpc_value": {
+   "cost_M": 1.1134,
+   "over_floor_k": 173.9,
+   "over_floor_pct": 18.51,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 794,
+   "saving_vs_mpc_k": [
+    2.02,
+    1.15,
+    2.91
+   ],
+   "better_days": 147,
+   "median_saving_k": 0.0,
+   "calm_saving_k": [
+    2.13,
+    1.3,
+    3.0
+   ],
+   "calm_over_floor_k": 174.2
+  },
+  "mpc_value_real": {
+   "cost_M": 1.1129,
+   "over_floor_k": 173.4,
+   "over_floor_pct": 18.46,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 793,
+   "saving_vs_mpc_k": [
+    2.52,
+    1.66,
+    3.42
+   ],
+   "better_days": 168,
+   "median_saving_k": 0.0,
+   "calm_saving_k": [
+    2.52,
+    1.69,
+    3.4
+   ],
+   "calm_over_floor_k": 173.8
+  },
+  "ppo_bc": {
+   "cost_M": 1.3197,
+   "over_floor_k": 380.1,
+   "over_floor_pct": 40.46,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 1542,
+   "saving_vs_mpc_k": [
+    -204.21,
+    -249.29,
+    -163.5
+   ],
+   "better_days": 27,
+   "median_saving_k": -120.66,
+   "calm_saving_k": [
+    -204.38,
+    -251.36,
+    -164.25
+   ],
+   "calm_over_floor_k": 380.7
+  },
+  "bc_real": {
+   "cost_M": 1.3587,
+   "over_floor_k": 419.2,
+   "over_floor_pct": 44.62,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 2618,
+   "saving_vs_mpc_k": [
+    -243.24,
+    -268.43,
+    -221.33
+   ],
+   "better_days": 6,
+   "median_saving_k": -214.0,
+   "calm_saving_k": [
+    -236.88,
+    -262.21,
+    -215.8
+   ],
+   "calm_over_floor_k": 413.2
+  },
+  "perfect": {
+   "cost_M": 0.9395,
+   "over_floor_k": 0.0,
+   "over_floor_pct": 0.0,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 203,
+   "saving_vs_mpc_k": [
+    175.94,
+    163.99,
+    187.33
+   ],
+   "better_days": 365,
+   "median_saving_k": 163.89,
+   "calm_saving_k": [
+    176.32,
+    164.85,
+    188.17
+   ],
+   "calm_over_floor_k": 0.0
+  }
+ },
+ "older_run": {
+  "days": 365,
+  "calm_days": 355,
+  "mpc": {
+   "cost_M": 1.1702,
+   "over_floor_k": 230.6,
+   "over_floor_pct": 24.55,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 968,
+   "saving_vs_mpc_k": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "better_days": 0,
+   "median_saving_k": 0.0,
+   "calm_saving_k": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "calm_over_floor_k": 230.5
+  },
+  "mpc_value": {
+   "cost_M": 1.1685,
+   "over_floor_k": 229.0,
+   "over_floor_pct": 24.37,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 971,
+   "saving_vs_mpc_k": [
+    1.68,
+    0.8,
+    2.53
+   ],
+   "better_days": 159,
+   "median_saving_k": 0.0,
+   "calm_saving_k": [
+    1.79,
+    0.9,
+    2.64
+   ],
+   "calm_over_floor_k": 228.7
+  },
+  "mpc_value_real": {
+   "cost_M": 1.1683,
+   "over_floor_k": 228.8,
+   "over_floor_pct": 24.35,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 969,
+   "saving_vs_mpc_k": [
+    1.86,
+    1.07,
+    2.64
+   ],
+   "better_days": 161,
+   "median_saving_k": 0.0,
+   "calm_saving_k": [
+    1.86,
+    1.08,
+    2.67
+   ],
+   "calm_over_floor_k": 228.6
+  },
+  "ppo_bc": {
+   "cost_M": 1.3086,
+   "over_floor_k": 369.1,
+   "over_floor_pct": 39.29,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 1668,
+   "saving_vs_mpc_k": [
+    -138.48,
+    -171.41,
+    -109.11
+   ],
+   "better_days": 61,
+   "median_saving_k": -85.0,
+   "calm_saving_k": [
+    -138.22,
+    -171.75,
+    -109.06
+   ],
+   "calm_over_floor_k": 368.7
+  },
+  "bc_real": {
+   "cost_M": 1.3773,
+   "over_floor_k": 437.8,
+   "over_floor_pct": 46.6,
+   "unserved_MWh": 0.0,
+   "ocgt_MWh": 2688,
+   "saving_vs_mpc_k": [
+    -207.18,
+    -232.5,
+    -185.53
+   ],
+   "better_days": 25,
+   "median_saving_k": -183.17,
+   "calm_saving_k": [
+    -200.93,
+    -227.34,
+    -180.88
+   ],
+   "calm_over_floor_k": 431.4
+  }
+ },
+ "causes": {
+  "errors_x0.5": {
+   "mpc": {
+    "cost_M": 1.0228,
+    "saving_vs_mpc_k": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mpc_value_real": {
+    "cost_M": 1.02,
+    "saving_vs_mpc_k": [
+     2.78,
+     1.92,
+     3.67
+    ]
+   },
+   "ppo_bc": {
+    "cost_M": 1.2802,
+    "saving_vs_mpc_k": [
+     -257.39,
+     -306.4,
+     -214.77
+    ]
+   }
+  },
+  "errors_x1.5": {
+   "mpc": {
+    "cost_M": 1.2369,
+    "saving_vs_mpc_k": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mpc_value_real": {
+    "cost_M": 1.2342,
+    "saving_vs_mpc_k": [
+     2.66,
+     1.66,
+     3.65
+    ]
+   },
+   "ppo_bc": {
+    "cost_M": 1.3922,
+    "saving_vs_mpc_k": [
+     -155.32,
+     -197.04,
+     -118.06
+    ]
+   }
+  },
+  "errors_independent": {
+   "mpc": {
+    "cost_M": 1.1128,
+    "saving_vs_mpc_k": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mpc_value_real": {
+    "cost_M": 1.1104,
+    "saving_vs_mpc_k": [
+     2.38,
+     1.58,
+     3.21
+    ]
+   },
+   "ppo_bc": {
+    "cost_M": 1.3199,
+    "saving_vs_mpc_k": [
+     -207.1,
+     -258.32,
+     -161.47
+    ]
+   }
+  },
+  "price_known": {
+   "mpc": {
+    "cost_M": 1.0846,
+    "saving_vs_mpc_k": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mpc_value_real": {
+    "cost_M": 1.0819,
+    "saving_vs_mpc_k": [
+     2.68,
+     1.95,
+     3.4
+    ]
+   },
+   "ppo_bc": {
+    "cost_M": 1.2853,
+    "saving_vs_mpc_k": [
+     -200.73,
+     -245.45,
+     -163.2
+    ]
+   }
+  },
+  "price_in_training_range": {
+   "mpc": {
+    "cost_M": 1.1231,
+    "saving_vs_mpc_k": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mpc_value_real": {
+    "cost_M": 1.1206,
+    "saving_vs_mpc_k": [
+     2.52,
+     1.66,
+     3.42
+    ]
+   },
+   "ppo_bc": {
+    "cost_M": 1.3237,
+    "saving_vs_mpc_k": [
+     -200.54,
+     -249.82,
+     -158.59
+    ]
+   }
+  }
+ },
+ "by_peak_net_demand": [
+  {
+   "days": 92,
+   "peak_MW": [
+    -296,
+    677
+   ],
+   "policy_loss_k": 337.5,
+   "mpc_over_floor_k": 179.7
+  },
+  {
+   "days": 91,
+   "peak_MW": [
+    696,
+    1136
+   ],
+   "policy_loss_k": 181.2,
+   "mpc_over_floor_k": 187.4
+  },
+  {
+   "days": 91,
+   "peak_MW": [
+    1140,
+    1467
+   ],
+   "policy_loss_k": 166.4,
+   "mpc_over_floor_k": 186.9
+  },
+  {
+   "days": 91,
+   "peak_MW": [
+    1469,
+    2812
+   ],
+   "policy_loss_k": 130.3,
+   "mpc_over_floor_k": 149.7
+  }
+ ],
+ "peak_net_demand": {
+  "synthetic_median": 1333,
+  "real_median": 1136
+ },
+ "units": {
+  "days": 92,
+  "milp": {
+   "cost_M": 1.1276,
+   "over_floor_pct": 20.04,
+   "starts": 1.4,
+   "failed_solves": 0,
+   "saving_vs_milp_k": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "better_days": 0
+  },
+  "learned": {
+   "cost_M": 1.1246,
+   "over_floor_pct": 19.72,
+   "starts": 1.36,
+   "failed_solves": 0,
+   "saving_vs_milp_k": [
+    2.99,
+    0.85,
+    5.35
+   ],
+   "better_days": 44
+  },
+  "perfect": {
+   "cost_M": 0.9393,
+   "over_floor_pct": 0.0,
+   "starts": 0.95,
+   "failed_solves": 0,
+   "saving_vs_milp_k": [
+    188.27,
+    169.38,
+    207.65
+   ],
+   "better_days": 92
+  }
+ },
+ "policy": {
+  "refined_on_real": {
+   "iterations": 1000,
+   "cost_M": 1.1698,
+   "over_floor_pct": 24.51,
+   "saving_vs_mpc_k": [
+    -54.3,
+    -68.01,
+    -41.26
+   ],
+   "better_days": 98
+  },
+  "no_negative_prices": {
+   "mpc_cost_M": 1.091,
+   "policy_cost_M": 1.1913,
+   "saving_vs_mpc_k": [
+    -100.31,
+    -108.94,
+    -91.68
+   ]
+  },
+  "days_peak_below_700_pct": {
+   "real": 25.8,
+   "synthetic": 5.0
+  }
+ }
+}

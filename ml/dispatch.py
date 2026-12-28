@@ -95,7 +95,7 @@ def forecasts(days, t):
     idx = np.minimum(np.arange(t, t + K), T - 1)
     Lf = days['L'][:, idx] + days['eL'][:, t, :]
     Rf = np.clip(days['R'][:, idx] + days['eR'][:, t, :], 0, WIND + USOL)
-    return Lf, Rf, days['price'][:, idx]
+    return Lf, Rf, days['price'][:, idx] + (days['eP'][:, t, :] if 'eP' in days else 0)  # recorded days carry a price forecast error
 
 
 # ---------------------------------------------------------------- real-time balancing (shared)
