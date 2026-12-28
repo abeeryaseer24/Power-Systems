@@ -84,6 +84,8 @@ while i < len(lines):
         flush()
         body.append(f'<figure><img src="{m.group(2)}" alt=""><figcaption>{inline(m.group(1))}</figcaption></figure>')
         i += 1; continue
+    if ln.strip() == '---':
+        flush(); body.append('<hr>'); i += 1; continue
     if not ln.strip():
         flush(); i += 1; continue
     para.append(ln.strip()); i += 1
@@ -106,6 +108,7 @@ a { color: #123d7a; text-decoration: none; }
 ol, ul { margin: 0 0 8pt 18pt; padding: 0; }
 li > ol, li > ul { margin: 2pt 0 2pt 14pt; }
 li { margin: 1pt 0; }
+hr { border: 0; border-top: 0.5pt solid #bbb; margin: 10pt 0; }
 figure { margin: 8pt 0 12pt; page-break-inside: avoid; text-align: center; }
 figure img { width: 100%; max-width: 170mm; }
 figcaption { font-size: 9pt; color: #333; text-align: left; margin-top: 4pt; }

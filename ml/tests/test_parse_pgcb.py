@@ -84,3 +84,10 @@ def test_parse_curve_handles_clock_and_fraction_times():
     assert day == '2026-02-03'
     assert [r['time'] for r in rows] == ['00:30', '12:00']
     assert rows[1]['total_mw'] == 320.0
+
+
+def test_energy_in_mwh_is_rescaled_to_gwh():
+    """Reports up to 22 January 2025 state energy in MWh; later ones in GWh."""
+    old = {**SHEET, 1: {'A': 'Date :', 'B': '15-1-2025'}, 4: {'A': 'Energy Generated', 'B': '221,430'}}
+    assert P.parse_p1(old)['energy_gen_gwh'] == pytest.approx(221.43)
+    assert P.parse_p1(SHEET)['energy_gen_gwh'] == pytest.approx(312.5)

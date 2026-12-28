@@ -65,6 +65,9 @@ export default function LoadShedPredictor() {
   const set = (id: string, x: number) => setVals((o) => ({ ...o, [which]: { ...(o[which] ?? {}), [id]: x } }));
   const reset = () => setVals((o) => ({ ...o, [which]: {} }));
   const updated = new Date(live.updated);
+  // the forecast date is the day after the newest report; if that day has passed, the reports have stopped arriving
+  const late = Math.floor((Date.now() - new Date(`${live.tonight.date}T18:00:00Z`).getTime()) / 864e5);
+  const [d1, d2] = late > 0 ? ['First evening', 'Second evening'] : ['Tonight', 'Tomorrow'];
   const recentMax = Math.max(500, ...live.recent.map((x) => Math.max(x[1] ?? 0, x[2] ?? 0)));
 
   return (
@@ -72,12 +75,13 @@ export default function LoadShedPredictor() {
       <header className="fr-head fc-head">
         <p className="pv-kicker">Real grids · Machine learning · Bangladesh</p>
         <h1>Load shedding: tonight and tomorrow</h1>
-        <p>A forecast for Bangladesh’s national grid at the evening peak, remade every day from the National Load Dispatch Centre’s morning report. It learned from 11½ years of PGCB records and was tested on days it never saw. Change any input below and the same model answers again.</p>
+        <p>A forecast for Bangladesh’s national grid at the evening peak, remade from each new morning report of the National Load Dispatch Centre. It learned from 11½ years of PGCB records and was tested on days it never saw. Change any input below and the same model answers again.</p>
       </header>
 
+      {late > 0 && <p className="cy-hint warn" role="status">This is not tonight’s forecast. The newest NLDC report this page has is for {fmtDay(live.lastActual)}, so what follows is for the two evenings after it.</p>}
       <div className="pv-seg fc-seg ls-which">
-        <button className={which === 'tonight' ? 'on' : ''} onClick={() => setWhich('tonight')}>Tonight · {fmtDay(live.tonight.date)}</button>
-        <button className={which === 'tomorrow' ? 'on' : ''} onClick={() => setWhich('tomorrow')}>Tomorrow · {fmtDay(live.tomorrow.date)}</button>
+        <button className={which === 'tonight' ? 'on' : ''} onClick={() => setWhich('tonight')}>{d1} · {fmtDay(live.tonight.date)}</button>
+        <button className={which === 'tomorrow' ? 'on' : ''} onClick={() => setWhich('tomorrow')}>{d2} · {fmtDay(live.tomorrow.date)}</button>
       </div>
 
       <section className={`fc-block ls-verdict ${v.cls}`}>
@@ -144,7 +148,7 @@ export default function LoadShedPredictor() {
       <section className="fc-block fc-notes">
         <h2>How far to trust it</h2>
         <ul>
-          <li>Tested on {'2018–2026'} without ever seeing the test days: see <Link to="/load-shedding/study">the study</Link>. Its biggest advantage over NLDC’s own plan is on <em>whether</em> there will be shedding; on the megawatts it is only modestly better than assuming tonight will be like last night.</li>
+          <li>Tested on {'2018–2026'} without ever seeing the test days: see <Link to="/load-shedding/study">the study</Link>. On 2023–2026 it was about 8 % more accurate than assuming tonight will be like last night, and no better than averaging last night with NLDC’s plan. It does not see a severe evening coming: of 38 that followed a milder one, it called one.</li>
           <li>It knows yesterday’s grid, NLDC’s plan for today, the plant-by-plant fuel shortages, the temperature forecast and the calendar. It does not know about a plant that trips this afternoon or an LNG cargo that arrives late, which is what moves shedding most from one day to the next.</li>
           <li>Updated {updated.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} from report {live.last_report_id}; models trained on data to {models.trainedTo}. If the newest report is missing, the forecast is for the day after the last one available.</li>
         </ul>

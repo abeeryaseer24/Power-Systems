@@ -170,11 +170,14 @@ def main():
     bt['mean7'] = X.loc[bt.index, 'ls_mean7'].fillna(0)
     bt['avg2'] = 0.5 * (bt['nldc'] + bt['persist'])          # no learning at all
     bt['blend'] = (bt['pred'] + bt['nldc'] + bt['persist']) / 3  # model + both baselines
+    bt['has_plan'] = X.loc[bt.index, 'f_ls_total_mw'].notna()
     bt.to_csv(DATA / 'loadshed_bt.csv', index_label='date')
+    # NLDC published no plan on a few days. Those are not plans of zero: every score below uses only days with one.
+    every, bt = bt, bt[bt.has_plan]
 
     a = bt['actual'].values
     any_, sev = a > 0, a > SEVERE
-    res = {'test_days': int(len(bt)), 'from': str(bt.index.min().date()), 'to': str(bt.index.max().date()),
+    res = {'test_days': int(len(bt)), 'days_without_plan': int((~every.has_plan).sum()), 'from': str(bt.index.min().date()), 'to': str(bt.index.max().date()),
            'days_with_shed': int(any_.sum()), 'days_severe': int(sev.sum()), 'severe_mw': SEVERE}
     res['MAE_MW'] = {k: float(np.mean(np.abs(bt[k] - a))) for k in ['pred', 'nldc', 'persist', 'mean7', 'avg2', 'blend']}
     res['RMSE_MW'] = {k: float(np.sqrt(np.mean((bt[k] - a) ** 2))) for k in ['pred', 'nldc', 'persist', 'mean7', 'avg2', 'blend']}
@@ -264,10 +267,10 @@ def main():
     for mo, g in bt.groupby(bt.index.to_period('M')):
         monthly.append({'month': str(mo), 'actual': float(g.actual.mean()), 'model': float(np.mean(np.abs(g.pred - g.actual))),
                         'nldc': float(np.mean(np.abs(g.nldc - g.actual))), 'persist': float(np.mean(np.abs(g.persist - g.actual)))})
-    days = [[str(i.date()), round(float(r.actual)), round(float(r.pred)), round(float(r.nldc)), round(float(r.persist)), round(float(r.blend)),
-             round(float(r.p_any), 3), round(float(r.p_severe), 3)] for i, r in bt.iterrows()]
+    days = [[str(i.date()), round(float(r.actual)), round(float(r.pred)), round(float(r.nldc)) if r.has_plan else None, round(float(r.persist)), round(float(r.blend)),
+             round(float(r.p_any), 3), round(float(r.p_severe), 3)] for i, r in every.iterrows()]
     zdays = [[str(i.date())] + [round(float(r[f'act_{z}'])) for z in ZONES] + [round(float(r[f'pred_{z}'])) for z in ZONES]
-             for i, r in bt.iterrows()]
+             for i, r in every.iterrows()]
     out = {'results': res, 'monthly': monthly, 'days': days, 'zoneDays': zdays, 'zones': ZONES,
            'importance': [{'f': k, 'v': float(v)} for k, v in imp.head(15).items()], 'nowcast': nowcast,
            'history': [[str(i.date()), None if pd.isna(v) else round(float(v))] for i, v in Y['total'].items() if i < pd.Timestamp(TEST_FROM)]}

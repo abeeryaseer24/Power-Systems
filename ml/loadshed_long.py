@@ -83,13 +83,13 @@ def weather(start, end):
     return w[['tmax', 'rh']]
 
 
-def hourly_daily():
+def hourly_daily(max_share=0.4, max_mult=1.6):
     h = pd.read_csv(HOURLY, parse_dates=['datetime'])
     h['date'] = h.datetime.dt.normalize()
     for c in ['generation_mw', 'demand_mw']:
         med = h[c].rolling(15 * 24, center=True, min_periods=24).median()
-        h.loc[h[c] > 1.6 * med, c] = np.nan
-    bad = (h.load_shedding > 0.4 * h.demand_mw) | (h.load_shedding < 0) | h.demand_mw.isna()
+        h.loc[h[c] > max_mult * med, c] = np.nan
+    bad = (h.load_shedding > max_share * h.demand_mw) | (h.load_shedding < 0) | h.demand_mw.isna()
     h.loc[bad, 'load_shedding'] = np.nan
     imp = h[['india_bheramara_hvdc', 'india_tripura', 'india_adani', 'nepal']].fillna(0).sum(axis=1)
     h['imp'] = imp

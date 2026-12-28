@@ -18,10 +18,10 @@ type Res = {
 type Now = { date: string; pred: number; persist: number; p_any: number; p_severe: number; nldc: number; f_eve_peak_dem: number; f_eve_peak_gen: number; f_tmax_c: number; zones: Record<string, number> };
 type Data = {
   results: Res; monthly: { month: string; actual: number; model: number; nldc: number; persist: number }[];
-  days: [string, number, number, number, number, number, number, number][]; // date, actual, model, nldc, yesterday, blend, p_any, p_severe
+  days: [string, number, number, number | null, number, number, number, number][]; // date, actual, model, nldc, yesterday, blend, p_any, p_severe
   zoneDays: (string | number)[][]; zones: string[]; importance: { f: string; v: number }[]; nowcast: Now[]; history: [string, number | null][];
 };
-type Day = { date: string; actual: number | null; model?: number; nldc?: number; persist?: number; blend?: number; pAny?: number; pSev?: number; zA?: number[]; zP?: number[] };
+type Day = { date: string; actual: number | null; model?: number; nldc?: number | null; persist?: number; blend?: number; pAny?: number; pSev?: number; zA?: number[]; zP?: number[] };
 
 const ZONE_NAME: Record<string, string> = { dhaka: 'Dhaka', chattogram: 'Chattogram', cumilla: 'Cumilla', mymensingh: 'Mymensingh', sylhet: 'Sylhet', khulna: 'Khulna', barishal: 'Barishal', rajshahi: 'Rajshahi', rangpur: 'Rangpur' };
 /** Rough geography of the nine NLDC zones on a 4 x 4 grid (column, row). */
@@ -77,8 +77,9 @@ export default function LoadShed() {
   if (!data) return <main id="main" className="page fc-page"><p className="cy-hint">Loading two years of NLDC reports…</p></main>;
   const r = data.results;
   const now = data.nowcast[0];
-  const missed = data.days.filter((d) => d[1] > 0 && d[3] <= 0).length;
-  const shedDays = data.days.filter((d) => d[1] > 0).length;
+  const planned = data.days.filter((d) => d[3] != null);
+  const missed = planned.filter((d) => d[1] > 0 && d[3]! <= 0).length;
+  const shedDays = planned.filter((d) => d[1] > 0).length;
 
   return (
     <main id="main" className="page fc-page ls-page">
@@ -121,8 +122,8 @@ export default function LoadShed() {
           <h2>{fmtDate(sel.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2>
           <div className="ls-day-grid">
             <ul className="ls-bars">
-              {([['What happened', sel.actual ?? 0, 'out'], ['This model', sel.model!, 'ours'], ['Average of all three', sel.blend!, 'blend'], ['NLDC’s plan', sel.nldc!, 'neso'], ['Same as yesterday', sel.persist!, 'pers']] as [string, number, string][]).map(([k, v, c]) => {
-                const max = Math.max(500, sel.actual ?? 0, sel.model!, sel.nldc!, sel.persist!);
+              {([['What happened', sel.actual ?? 0, 'out'], ['This model', sel.model!, 'ours'], ['Average of all three', sel.blend!, 'blend'], ...(sel.nldc == null ? [] : [['NLDC’s plan', sel.nldc, 'neso']]), ['Same as yesterday', sel.persist!, 'pers']] as [string, number, string][]).map(([k, v, c]) => {
+                const max = Math.max(500, sel.actual ?? 0, sel.model!, sel.nldc ?? 0, sel.persist!);
                 return <li key={k} className={c}><span>{k}</span><i style={{ width: `${(v / max) * 100}%` }} /><b>{num(v)} MW</b></li>;
               })}
             </ul>
@@ -189,9 +190,9 @@ export default function LoadShed() {
           <li>Data: PGCB’s daily operation reports (NLDC), parsed from their spreadsheets: the system summary (evening-peak load shed and demand per zone), the generation curve, and the next-day forecast sheet with its plant-by-plant availability and the reason each plant is short (gas, oil, coal, maintenance).</li>
           <li>Information set: the report for day D is issued at about 11:00 on D+1, together with the plan for D+1. So the model for day D sees actuals up to D−1, NLDC’s plan for D and the calendar, exactly what NLDC itself knew.</li>
           <li>Target: load shed at the evening-peak hour (substation end, MW), national and for each of the nine zones.</li>
-          <li>Protocol: retrained at the start of every month on all earlier days, tested on that month; {num(r.test_days)} test days from {fmtDate(r.from)} to {fmtDate(r.to)}. Intervals are a moving-block bootstrap with 7-day blocks.</li>
+          <li>Protocol: retrained at the start of every month on all earlier days, tested on that month; scored on the {num(r.test_days)} days with a published plan from {fmtDate(r.from)} to {fmtDate(r.to)}. Intervals are a moving-block bootstrap with 7-day blocks.</li>
           <li>Model: gradient-boosted trees with a Huber loss, predicting the correction to NLDC’s planned shed; separate classifiers for any shedding and for more than {num(r.severe_mw)} MW. A direct model of the megawatts did worse (274 MW), because it could not extrapolate to the 2026 surge.</li>
-          <li>Result: learning adds little. Averaging NLDC’s plan with yesterday’s outcome, which needs no model at all, cuts the error by about a tenth; the model’s extra contribution on top is not significant. That is a finding, not a failure: day-to-day shedding is driven by fuel deliveries and plant trips that the morning report does not foresee.</li>
+          <li>Result: learning adds little. Averaging NLDC’s plan with yesterday’s outcome, which needs no model at all, cuts the error by about {Math.round((100 * -r.avg2_vs_nldc[0]) / r.MAE_MW.nldc)} %; the model’s extra contribution on top is not significant. That is a finding, not a failure: day-to-day shedding is driven by fuel deliveries and plant trips that the morning report does not foresee.</li>
           <li>NLDC’s planned figure is a schedule, not necessarily its best guess; utilities may also under-report shedding. Two years is short, and most of the deep shedding falls in one season.</li>
         </ul>
         <p className="cy-hint">Code: <code>ml/fetch_pgcb.py</code>, <code>ml/parse_pgcb.py</code>, <code>ml/loadshed.py</code>. Use the forecast on <Link to="/load-shedding">tonight’s predictor</Link>, plan a night of shedding yourself in <Link to="/dhaka-tonight">Dhaka tonight</Link>, or see the <Link to="/forecast">GB demand forecast</Link>.</p>
