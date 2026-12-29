@@ -16,6 +16,8 @@ import json
 import pathlib
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 
 import numpy as np
@@ -42,22 +44,30 @@ def seed():
 
 
 def fetch_new(st, tries=12):
-    """Download and parse report ids after the newest one; stop after 4 missing ids in a row past a hit."""
+    """Parse the reports after the newest one, from the local archive when it has them, otherwise from PGCB.
+    Stops after `tries` missing ids in a row (4 once something was found), and at once if the server does not answer."""
     import fetch_pgcb as FP
     import parse_pgcb as PP
     daily = {r['date']: r for r in st['daily']}
     fc = {r['date']: r for r in st['forecast']}
     got, miss = 0, 0
-    rid = st['last_id']
-    for rid_try in range(st['last_id'] + 1, st['last_id'] + 1 + tries):
+    rid = rid_try = st['last_id']
+    while miss < (4 if got else tries):
+        rid_try += 1
+        local = FP.RAW / f'{rid_try}.xlsx'
         try:
-            ctype, data = FP.get(rid_try, 'xlsx')
-        except Exception as e:  # 404 or network trouble
+            if local.exists():
+                ctype, data = 'spreadsheetml', local.read_bytes()
+            else:
+                ctype, data = FP.get(rid_try, 'xlsx')
+                time.sleep(3)
+        except urllib.error.HTTPError as e:  # no report with this id
             print('id', rid_try, 'not available:', str(e)[:60])
             miss += 1
-            if got and miss >= 4:
-                break
             continue
+        except Exception as e:  # refused or no answer: asking again would not help
+            print('PGCB does not answer:', str(e)[:80])
+            break
         if 'spreadsheetml' not in ctype or len(data) < 2000:
             miss += 1
             continue
@@ -67,6 +77,7 @@ def fetch_new(st, tries=12):
         sh = PP.read_sheets(path, {'P1', 'L-Curve', 'Forecast'})
         path.unlink()
         if 'P1' not in sh:
+            miss += 1
             continue
         d = PP.parse_p1(sh['P1'])
         if d:
