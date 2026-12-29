@@ -180,7 +180,7 @@ Studies B to E each have their own paper draft, with the full method, related wo
 - [Load-shedding forecasting in Bangladesh](https://github.com/abeeryaseer24/Power-Systems/blob/main/docs/loadshed-paper.pdf)
 - [Learned AC power flow for unseen outages](https://github.com/abeeryaseer24/Power-Systems/blob/main/docs/paper-powerflow.pdf)
 - [Dispatch under forecast error](https://github.com/abeeryaseer24/Power-Systems/blob/main/docs/paper-dispatch.pdf)
-- Cascade prediction on unseen grids (in preparation)
+- [Cascade prediction on unseen grids](https://github.com/abeeryaseer24/Power-Systems/blob/main/docs/paper-cascades.pdf)
 
 The [technical report](https://github.com/abeeryaseer24/Power-Systems/blob/main/docs/report.pdf) describes the simulator's equations and assumptions.
 

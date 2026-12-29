@@ -22,7 +22,7 @@ def flush():
     global para
     if para:
         block = i <= heading2 and max(map(len, para)) < 120
-        cap = ' class="cap"' if re.match(r'Table \d+\. ', para[0]) else ''
+        cap = ' class="cap"' if re.match(r'Table [A-Z]?\d+\. ', para[0]) else ''
         body.append(f'<p{cap}>' + ('<br>' if block else ' ').join(map(inline, para)) + '</p>')
         para = []
 

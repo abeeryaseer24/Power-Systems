@@ -69,9 +69,12 @@ def test_power_flow():
 def test_cascades():
     s = res('cascade')['study']; u, r = s['unseen'], s['random']
     quoted('portfolio', *[f"{one(q[k]['MAE_pct'])} %" for q in (u, r) for k in ('mean', 'gbm', 'gnn')], f"{u['bus_gbm']:.2f}", f"{u['gnn']['AUC_bus']:.2f}", f"better on {s['grid_mean']['gnn_better_on']} of 17")
+    i = res('cascade')['ieee']; v = res('cascade')['variants']; assert len(v) == 4
+    quoted('paper-cascades', *[f"{one(q[k]['MAE_pct'])} %" for q in (u, r) for k in ('mean', 'gbm')], *[f"{one(q['gnn']['MAE_pct'])} ± {one(q['gnn']['MAE_pct_sd'])} %" for q in (u, r, i)],
+           *[f"{one(q['pooled']['MAE_pct'])} ± {one(q['pooled']['MAE_pct_sd'])} %" for q in v.values()], f"{one(i['gbm']['MAE_pct'])} %", f"better on {s['grid_mean']['gnn_better_on']} of 17")
 
 
-@pytest.mark.parametrize('doc', ['portfolio', 'loadshed-paper', 'paper-powerflow', 'paper-dispatch'])
+@pytest.mark.parametrize('doc', ['portfolio', 'loadshed-paper', 'paper-powerflow', 'paper-dispatch', 'paper-cascades'])
 def test_files_named_in_the_documents_exist(doc):
     t = (DOCS / f'{doc}.md').read_text(encoding='utf8')
     for f in set(re.findall(r'`((?:ml|src|docs|scripts|public|\.github)/[\w./-]+\.\w+)`', t)) | {f'docs/{x}' for x in re.findall(r'\]\((figures/[^)]+)\)', t)}:
