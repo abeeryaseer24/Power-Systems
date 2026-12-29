@@ -7,6 +7,8 @@ lines = open(src, encoding='utf8').read().split('\n')
 
 def inline(t):
     t = html.escape(t, quote=False)
+    t = re.sub(r'&lt;(/?(?:i|sub|sup|span))&gt;', r'<\1>', t)          # the inline markup used in equations
+    t = re.sub(r'&amp;(\w+;)', r'&\1', t)
     t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
     t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'(?<![\w*])\*([^*]+)\*(?!\w)', r'<em>\1</em>', t)
@@ -15,10 +17,13 @@ def inline(t):
 
 body, i = [], 0
 para = []
+heading2 = next((k for k, l in enumerate(lines) if l.startswith('## ')), 0)   # the title block ends here and keeps its line breaks
 def flush():
     global para
     if para:
-        body.append('<p>' + inline(' '.join(para)) + '</p>')
+        block = i <= heading2 and max(map(len, para)) < 120
+        cap = ' class="cap"' if re.match(r'Table \d+\. ', para[0]) else ''
+        body.append(f'<p{cap}>' + ('<br>' if block else ' ').join(map(inline, para)) + '</p>')
         para = []
 
 while i < len(lines):
@@ -84,6 +89,9 @@ while i < len(lines):
         flush()
         body.append(f'<figure><img src="{m.group(2)}" alt=""><figcaption>{inline(m.group(1))}</figcaption></figure>')
         i += 1; continue
+    m = re.match(r'^<div class="eq">(.*)</div>$', ln)
+    if m:
+        flush(); body.append(f'<p class="eq">{inline(m.group(1))}</p>'); i += 1; continue
     if ln.strip() == '---':
         flush(); body.append('<hr>'); i += 1; continue
     if not ln.strip():
@@ -99,6 +107,9 @@ h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 10pt; }
 h2 { font-size: 14pt; margin: 18pt 0 6pt; page-break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 12pt 0 4pt; page-break-after: avoid; }
 p { margin: 0 0 7pt; text-align: justify; }
+p.eq { text-align: center; margin: 8pt 0; }
+p.eq span { float: right; }
+p.cap { font-size: 9pt; margin: 8pt 0 2pt; page-break-after: avoid; }
 table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9pt; page-break-inside: avoid; }
 th, td { border: 0.5pt solid #888; padding: 3pt 5pt; text-align: left; vertical-align: top; }
 th { background: #eee; }
